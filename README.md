@@ -1,6 +1,6 @@
 # presentacion-mx · Sitio personal de Enrique Montaño
 
-Sitio estático hecho con [Astro](https://astro.build). Se publica gratis en GitLab Pages con cada `git push` a `main`.
+Sitio estático hecho con [Astro](https://astro.build). Se publica gratis en GitHub Pages con cada `git push` a `main` (`.github/workflows/deploy.yml`).
 
 ## Probar en tu computadora
 
@@ -26,7 +26,7 @@ src/
 public/
   img/enrique.jpg      ← foto (cámbiala por una de 800 × 800 px o más)
   descargas/           ← CV en PDF
-.gitlab-ci.yml         ← construye y publica en GitLab Pages
+.github/workflows/deploy.yml ← construye y publica en GitHub Pages
 ```
 
 ## Publicar una entrada
