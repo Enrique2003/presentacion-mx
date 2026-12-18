@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../data/site';
+---
+<Base title="Página no encontrada">
+  <div class="container" style="padding-top: 96px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start;">
+    <p class="eyebrow">Error 404</p>
+    <h1 class="h1">Esta página no existe</h1>
+    <p class="lead">Puede que el enlace haya cambiado. Vuelve al inicio o revisa el blog.</p>
+    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+      <a class="btn btn-primary" href={url()}>Ir al inicio</a>
+      <a class="btn btn-outline" href={url('blog/')}>Ver el blog</a>
+    </div>
+  </div>
+</Base>

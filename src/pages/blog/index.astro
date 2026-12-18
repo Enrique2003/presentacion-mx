@@ -1,0 +1,131 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCollection } from 'astro:content';
+import { TYPES, url, formatDate } from '../../data/site';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const featured = posts.find((p) => p.data.type === 'video');
+const filters = [['todo', 'Todo'], ...Object.entries(TYPES).map(([k, v]) => [k, v.filter])];
+---
+<Base title="Blog" active="blog" description="Videos y cursos, diarios de cada proyecto, tutoriales y notas de Enrique Montaño.">
+  <div class="container page">
+    <div class="head">
+      <div class="head-text">
+        <p class="eyebrow">Blog</p>
+        <h1 class="h1">Lo que hago, lo que aprendo y lo que enseño</h1>
+        <p class="lead">Videos y cursos, diarios de cada proyecto, tutoriales y notas sueltas.</p>
+      </div>
+      <div class="search">
+        <label for="buscar" class="muted">Buscar en el blog</label>
+        <input id="buscar" type="search" placeholder="Tema, curso, proyecto…" data-search />
+      </div>
+    </div>
+
+    {featured ? (
+      <a class="card featured" href={url(`blog/${featured.id}/`)}>
+        <div class="featured-media">
+          {featured.data.youtubeId && <img src={`https://i.ytimg.com/vi/${featured.data.youtubeId}/hqdefault.jpg`} alt="" />}
+        </div>
+        <div class="featured-body">
+          <span class="mono featured-meta"><span class="tag tag-video">DESTACADO · VIDEO</span> {formatDate(featured.data.date)} · {featured.data.duration}</span>
+          <span class="featured-title">{featured.data.title}</span>
+          <span class="featured-text">{featured.data.description}</span>
+          <span class="btn btn-primary">Ver entrada →</span>
+        </div>
+      </a>
+    ) : (
+      <div class="card featured">
+        <div class="featured-media featured-ph mono">Próximamente</div>
+        <div class="featured-body">
+          <span class="mono featured-meta"><span class="tag tag-video">DESTACADO · VIDEO</span> Próximamente</span>
+          <span class="featured-title">Mi primer curso en video · Episodio 1</span>
+          <span class="featured-text">Cada video tendrá su propia página aquí, con notas, capítulos y recursos.</span>
+        </div>
+      </div>
+    )}
+
+    <div class="filters" role="group" aria-label="Filtrar por tipo">
+      {filters.map(([id, label], i) => (
+        <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={id}>{label}</button>
+      ))}
+    </div>
+
+    <div class="layout">
+      <div class="posts" data-posts>
+        {posts.map((p) => <PostCard post={p} />)}
+        <p class="empty muted" data-empty hidden={posts.length > 0}>{posts.length ? 'No hay entradas con ese filtro todavía.' : 'Pronto publicaré la primera entrada.'}</p>
+      </div>
+      <aside class="aside">
+        <div class="card box">
+          <span class="box-label" style="color: var(--t-video)">Cursos en video</span>
+          <div class="rows">
+            <span class="box-row"><span class="strong">Primer curso</span><span class="mono muted xs">Próximamente</span></span>
+          </div>
+          <span class="muted small">Cada episodio tendrá su página en este blog.</span>
+        </div>
+        <div class="card box">
+          <span class="box-label" style="color: var(--t-proyecto)">Proyectos</span>
+          <span class="box-row plain"><span class="strong">Mi primera app</span><span class="pill tag-proyecto">En desarrollo</span></span>
+          <span class="box-row plain"><span class="strong soft">Siguiente proyecto</span><span class="pill tag-recomendacion">Próximamente</span></span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: 64px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 40px; }
+  .head { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between; }
+  .head-text { flex: 999 1 560px; display: flex; flex-direction: column; gap: 14px; }
+  .search { flex: 1 1 280px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .search input { padding: 12px 14px; min-height: 44px; border-radius: 10px; border: 1px solid var(--border-strong); font: inherit; font-size: 15px; background: var(--card); color: var(--text); }
+  .featured { display: flex; flex-wrap: wrap; overflow: hidden; border-radius: 20px; text-decoration: none; color: var(--text); }
+  a.featured:hover { border-color: var(--border-strong); color: var(--text); }
+  .featured-media { flex: 1 1 520px; aspect-ratio: 16 / 9; background: var(--raise); position: relative; }
+  .featured-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .featured-ph { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; }
+  .featured-body { flex: 1 1 380px; padding: 40px; display: flex; flex-direction: column; gap: 16px; justify-content: center; align-items: flex-start; }
+  .featured-meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .featured-title { font-family: var(--f-head); font-weight: 700; font-size: 30px; line-height: 1.2; }
+  .featured-text { font-size: 16px; line-height: 1.6; color: var(--text-2); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 10px 16px; min-height: 44px; border-radius: 999px; font-size: 15px; font-weight: 500; background: transparent; color: var(--text); border: 1px solid var(--border-strong); }
+  .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .layout { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+  .posts { flex: 999 1 600px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .empty { grid-column: 1 / -1; margin: 0; padding: 32px 0; }
+  .empty[hidden] { display: none; }
+  .aside { flex: 1 1 300px; display: flex; flex-direction: column; gap: 20px; }
+  .box { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .box-label { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+  .box-row { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 12px 0; font-size: 15px; }
+  .box-row.plain { padding: 0; }
+  .strong { font-weight: 600; } .soft { color: var(--text-2); }
+  .small { font-size: 14px; line-height: 1.55; } .xs { font-size: 13px; }
+</style>
+
+<script>
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-posts] [data-type]')];
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const search = document.querySelector<HTMLInputElement>('[data-search]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  let current = 'todo';
+  const apply = () => {
+    const q = (search?.value ?? '').trim().toLowerCase();
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok = (current === 'todo' || c.dataset.type === current) && (!q || (c.dataset.title ?? '').includes(q));
+      c.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (empty && cards.length) empty.hidden = shown > 0;
+  };
+  chips.forEach((b) => b.addEventListener('click', () => {
+    current = b.dataset.filter ?? 'todo';
+    chips.forEach((c) => c.setAttribute('aria-pressed', c === b ? 'true' : 'false'));
+    apply();
+  }));
+  search?.addEventListener('input', apply);
+</script>

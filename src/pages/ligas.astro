@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, url } from '../data/site';
+
+// Las redes vacías en src/data/site.ts no se muestran.
+const redes = [
+  { name: 'LinkedIn', href: SITE.linkedin, text: 'Experiencia y contacto profesional', icon: 'linkedin', cls: 'tag-tutorial' },
+  { name: 'YouTube', href: SITE.youtube, text: 'Cursos y tutoriales completos', icon: 'youtube', cls: 'tag-video' },
+  { name: 'TikTok', href: SITE.tiktok, text: 'Videos cortos y avances', icon: 'tiktok', cls: 'tag-nota' },
+].filter((r) => r.href);
+---
+<Base title="Ligas de interés" active="ligas" description="Redes, aplicaciones y descargas de Enrique Montaño.">
+  <div class="container page">
+    <div class="head">
+      <p class="eyebrow">Ligas de interés</p>
+      <h1 class="h1">Encuéntrame y descarga</h1>
+    </div>
+
+    <section class="block">
+      <h2 class="h3">Redes</h2>
+      <div class="grid">
+        {redes.map((r) => (
+          <a class="card social" href={r.href} target="_blank" rel="noopener">
+            <span class={`social-icon ${r.cls}`}><Icon name={r.icon} size={22} /></span>
+            <span class="social-text"><span class="social-name">{r.name}</span><span class="muted small">{r.text}</span></span>
+            <span class="muted" aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="h3">Mis aplicaciones</h2>
+      <div class="grid apps">
+        <div class="card app">
+          <div class="app-head">
+            <span class="app-icon tag-proyecto" aria-hidden="true">App</span>
+            <div class="app-meta"><span class="app-name">Próximamente</span><span class="muted small">Android · En desarrollo</span></div>
+          </div>
+          <span class="app-text">Mi primera app. Cuando esté publicada, aquí aparecerá el botón para descargarla de Play Store.</span>
+        </div>
+        <div class="app app-next">
+          <span class="app-name">Próxima app</span>
+          <span class="muted small">Aquí aparecerá cada aplicación nueva que publique.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="h3">Descargas</h2>
+      <div class="rows">
+        <a class="download" href={url(SITE.cvFile)} download>
+          <span class="dl-text"><span class="dl-name">CV · {SITE.fullName}</span><span class="mono muted xs">PDF · 88 KB</span></span>
+          <span class="dl-cta">Descargar ↓</span>
+        </a>
+        <div class="download">
+          <span class="dl-text"><span class="dl-name soft">Plantillas y guías</span><span class="mono muted xs">Próximamente</span></span>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: 72px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 56px; }
+  .head { display: flex; flex-direction: column; gap: 14px; }
+  .block { display: flex; flex-direction: column; gap: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .social { display: flex; gap: 16px; align-items: center; padding: 20px; text-decoration: none; color: var(--text); }
+  .social:hover { border-color: var(--border-strong); color: var(--text); }
+  .social-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+  .social-text { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .social-name { font-family: var(--f-head); font-weight: 600; font-size: 18px; }
+  .small { font-size: 14px; }
+  .xs { font-size: 13px; }
+  .app { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .app-head { display: flex; gap: 16px; align-items: center; }
+  .app-icon { width: 64px; height: 64px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-family: var(--f-mono); font-size: 12px; }
+  .app-meta { display: flex; flex-direction: column; gap: 4px; }
+  .app-name { font-family: var(--f-head); font-weight: 600; font-size: 19px; }
+  .app-text { font-size: 15px; line-height: 1.6; color: var(--text-2); }
+  .app-next { border: 1px dashed var(--border-strong); border-radius: 14px; justify-content: center; }
+  .app-next .app-name { color: var(--text-2); }
+  .download { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 20px 0; text-decoration: none; color: var(--text); }
+  .dl-text { display: flex; flex-direction: column; gap: 4px; }
+  .dl-name { font-weight: 600; font-size: 17px; }
+  .dl-name.soft { color: var(--text-2); }
+  .dl-cta { font-weight: 600; font-size: 15px; color: var(--accent); }
+</style>

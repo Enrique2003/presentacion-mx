@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, url } from '../data/site';
+import { EXPERIENCIA, FORMACION, PRODUCTOS } from '../data/experiencia';
+---
+<Base title="Acerca de mí" active="acerca" description="Desarrollador Java Backend Senior con más de 11 años en telecomunicaciones, banca y gobierno.">
+  <div class="container page">
+    <section class="intro">
+      <img class="photo" src={url('img/enrique.jpg')} alt="Foto de Enrique Montaño" width="220" height="220" />
+      <div class="intro-text">
+        <p class="eyebrow">Acerca de mí · {SITE.fullName}</p>
+        <h1 class="h1">Del backend empresarial a mis propias apps.</h1>
+        <p class="role">Desarrollador Java Backend Senior · Microservicios · Spring Boot</p>
+        <p class="lead">Ingeniero en Computación con más de 11 años creando soluciones backend en Java para telecomunicaciones, banca y gobierno. He liderado equipos técnicos y trabajo con Scrum como Scrum Master certificado. Aquí comparto los proyectos y aplicaciones que construyo por mi cuenta.</p>
+        <div class="actions">
+          <a class="btn btn-light" href={SITE.linkedin} target="_blank" rel="noopener"><Icon name="linkedin" size={18} />Ver perfil en LinkedIn</a>
+          <a class="btn btn-outline" href={url(SITE.cvFile)} download>Descargar CV</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <h2 class="h2">Experiencia profesional</h2>
+      <div class="rows">
+        {EXPERIENCIA.map((e) => (
+          <div class="job">
+            <span class="mono muted period">{e.periodo}</span>
+            <div class="job-body">
+              <span class="job-title">{e.puesto}</span>
+              <span class="job-company">{e.empresa}</span>
+              <span class="job-text">{e.logro}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="muted small">{FORMACION}</p>
+    </section>
+
+    <section class="block">
+      <div class="block-head">
+        <h2 class="h2">Productos</h2>
+        <span class="muted small">Apps, plantillas y cursos</span>
+      </div>
+      <div class="products">
+        {PRODUCTOS.map((p) => (
+          <div class="card product">
+            <span class={`tag ${p.clase}`}>{p.tipo}</span>
+            <span class="product-name">{p.nombre}</span>
+            <span class="product-text">{p.texto}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page { padding-top: 72px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 80px; }
+  .intro { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .photo { width: 220px; height: 220px; object-fit: cover; border-radius: 16px; }
+  .intro-text { flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .role { margin: 0; font-family: var(--f-head); font-weight: 600; font-size: 20px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+  .block { display: flex; flex-direction: column; gap: 24px; }
+  .block-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; }
+  .job { display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 22px 0; }
+  .period { flex: 0 0 180px; font-size: 14px; line-height: 1.6; }
+  .job-body { flex: 999 1 420px; display: flex; flex-direction: column; gap: 4px; }
+  .job-title { font-family: var(--f-head); font-weight: 600; font-size: 19px; }
+  .job-company { font-size: 15px; color: var(--accent); }
+  .job-text { font-size: 16px; line-height: 1.6; color: var(--text-2); }
+  .small { margin: 0; font-size: 15px; line-height: 1.6; }
+  .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+  .product { padding: 24px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .product-name { font-family: var(--f-head); font-weight: 600; font-size: 20px; }
+  .product-text { font-size: 15px; line-height: 1.6; color: var(--text-2); }
+</style>
