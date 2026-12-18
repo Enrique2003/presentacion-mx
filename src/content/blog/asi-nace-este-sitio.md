@@ -19,6 +19,6 @@ Después de más de 11 años construyendo sistemas backend en Java para empresas
 - **Diseño:** fondo azul profundo, acento turquesa y tres tipografías: Manrope para títulos, Inter para texto y JetBrains Mono para fechas y datos.
 - **Código:** [Astro](https://astro.build), que genera páginas estáticas, rápidas y fáciles de mantener.
 - **Contenido:** cada entrada es un archivo Markdown en el repositorio. Publicar es escribir un archivo y hacer `git push`.
-- **Publicación:** GitLab CI construye el sitio y lo publica automáticamente en GitLab Pages.
+- **Publicación:** GitHub Actions construye el sitio y lo publica automáticamente en GitHub Pages.
 
 Iré contando aquí cada avance, cada tropiezo y cada solución.
