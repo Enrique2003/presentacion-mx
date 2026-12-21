@@ -20,6 +20,14 @@ const blog = defineCollection({
     resources: z.array(z.object({ label: z.string(), url: z.string(), kind: z.string().optional() })).default([]),
     // Para lectura
     readingTime: z.string().optional(),
+    // Tarjeta lateral opcional del proyecto
+    project: z.object({
+      name: z.string(),
+      description: z.string(),
+      status: z.string().optional(),
+      stack: z.array(z.string()).default([]),
+      repo: z.string().optional(),
+    }).optional(),
   }),
 });
 

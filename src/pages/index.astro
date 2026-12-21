@@ -7,6 +7,7 @@ import { SITE, url } from '../data/site';
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const latest = posts[0];
+const isNew = latest ? Date.now() - latest.data.date.valueOf() < 14 * 24 * 60 * 60 * 1000 : false;
 
 const slides = [
   {
@@ -29,7 +30,7 @@ const slides = [
     cta: 'Ver avances', href: url('blog/'), placeholder: 'App en desarrollo',
   },
   {
-    tag: 'Bitácora', tagClass: 'tag-tutorial',
+    tag: isNew ? 'Nueva entrada · Bitácora' : 'Bitácora', tagClass: 'tag-tutorial',
     title: latest ? latest.data.title : 'Muy pronto, la primera entrada',
     text: latest ? latest.data.description : 'Aquí aparecerá lo más reciente del blog.',
     cta: latest ? 'Leer entrada' : 'Ir al blog', href: latest ? url(`blog/${latest.id}/`) : url('blog/'),
@@ -75,7 +76,7 @@ const labels = ['Bienvenida', 'Cursos', 'Proyecto', 'Bitácora'];
 
     <div class="strip">
       <a href={url('acerca-de-mi/')}><span class="strip-label">Experiencia</span><span class="strip-value">11+ años en Java backend →</span></a>
-      <a href={latest ? url(`blog/${latest.id}/`) : url('blog/')}><span class="strip-label">Última entrada</span><span class="strip-value">{latest ? latest.data.title : 'Próximamente'} →</span></a>
+      <a href={latest ? url(`blog/${latest.id}/`) : url('blog/')}><span class="strip-label">Última entrada{isNew && <span class="new"> · Nueva</span>}</span><span class="strip-value">{latest ? latest.data.title : 'Próximamente'} →</span></a>
       <a href={SITE.linkedin} target="_blank" rel="noopener"><span class="strip-label">LinkedIn</span><span class="strip-value">Conecta conmigo ↗</span></a>
     </div>
   </div>
@@ -104,6 +105,7 @@ const labels = ['Bienvenida', 'Cursos', 'Proyecto', 'Bitácora'];
   .strip a:hover { background: var(--card); }
   .strip-label { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
   .strip-value { font-family: var(--f-head); font-weight: 600; font-size: 18px; }
+  .new { color: var(--accent); }
   @media (max-width: 600px) { .carousel { padding: 24px; } .slides { min-height: 0; } }
 </style>
 
